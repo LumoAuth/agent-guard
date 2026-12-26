@@ -65,7 +65,7 @@ for (const [name, p] of Object.entries(presets.presets)) {
 // The host 'sdk' (SPEC §11) has no tool list; its catalog holds the data of its rules.
 const sdk = load('catalog/sdk.json');
 if (sdk.host !== 'sdk') fail('sdk.json: host must be sdk');
-for (const key of ['persistWords', 'defaultPathArgs', 'pathPrefixes', 'defaultCommandArgs', 'adminCommands', 'adminModules', 'protectedVariables']) {
+for (const key of ['persistWords', 'defaultPathArgs', 'pathPrefixes', 'defaultCommandArgs', 'commandTailArgs', 'treeWords', 'adminCommands', 'adminModules', 'protectedVariables']) {
   if (!Array.isArray(sdk[key]) || sdk[key].some((v) => typeof v !== 'string' || !v)) fail(`sdk.json: ${key} must be a list of strings`);
 }
 for (const key of ['perMinute', 'lockAfterRefusals', 'lockSeconds']) {
